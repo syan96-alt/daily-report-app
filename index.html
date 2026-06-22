@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureX일일 업무보고서 자동 생성기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-panel">
+      <div>
+        <p class="eyebrow">SecureX 기술지원팀</p>
+        <h1>SecureX일일 업무보고서 자동 생성기</h1>
+      </div>
+      <div class="status-badge">내부 업무 도구</div>
+    </header>
+
+    <section class="api-panel" aria-label="OpenAI API Key 설정">
+      <div class="api-heading">
+        <div>
+          <h2>OpenAI API Key 설정</h2>
+          <span>AI 보고서 생성 모드에서만 사용됩니다.</span>
+        </div>
+        <strong id="apiKeyStatus" class="key-status">API Key 미설정</strong>
+      </div>
+      <div class="api-key-row">
+        <label class="field api-key-field" for="apiKeyInput">
+          <span>API Key</span>
+          <input type="password" id="apiKeyInput" placeholder="OpenAI API Key를 입력하세요" autocomplete="off">
+        </label>
+        <div class="api-key-actions">
+          <button type="button" id="saveApiKeyButton" class="secondary-button">API Key 저장</button>
+          <button type="button" id="deleteApiKeyButton" class="ghost-button">API Key 삭제</button>
+        </div>
+      </div>
+      <p class="security-note">LocalStorage는 실습용 임시 저장소입니다. 실제 운영 서비스에서는 API Key를 서버에서 관리해야 합니다.</p>
+    </section>
+
+    <section class="control-bar" aria-label="보고서 기본 설정">
+      <label class="field date-field" for="reportDate">
+        <span>작성일</span>
+        <input type="date" id="reportDate">
+      </label>
+      <div class="button-group">
+        <button type="button" id="loadSampleButton" class="secondary-button">샘플 데이터 불러오기</button>
+        <button type="button" id="localSampleButton" class="primary-button">로컬 샘플 보고서 생성</button>
+        <button type="button" id="aiReportButton" class="secondary-button">AI 보고서 생성</button>
+        <button type="button" id="resetButton" class="ghost-button">초기화</button>
+        <p class="api-note">로컬 샘플 보고서는 OpenAI API Key 없이 실행할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="input-panel">
+        <div class="panel-heading">
+          <h2>메신저 대화 내용</h2>
+          <span>messenger_chat_sample.txt</span>
+        </div>
+        <textarea id="messengerInput" placeholder="기술지원팀 메신저 대화 내용을 붙여넣으세요."></textarea>
+      </article>
+
+      <article class="input-panel">
+        <div class="panel-heading">
+          <h2>JIRA 업무 데이터</h2>
+          <span>jira_task_sample.csv</span>
+        </div>
+        <textarea id="jiraInput" placeholder="JIRA 업무 데이터를 CSV 형식으로 붙여넣으세요."></textarea>
+      </article>
+    </section>
+
+    <section class="report-panel" aria-label="보고서 출력 영역">
+      <div class="panel-heading report-heading">
+        <div>
+          <h2>일일 업무보고서</h2>
+          <span>생성된 초안은 복사 후 사내 보고 양식에 붙여넣을 수 있습니다.</span>
+        </div>
+        <button type="button" id="copyButton" class="secondary-button">보고서 복사</button>
+      </div>
+      <pre id="reportOutput" tabindex="0">작성일, 메신저 대화 내용, JIRA 업무 데이터를 입력한 뒤 보고서 생성 버튼을 누르세요.</pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
